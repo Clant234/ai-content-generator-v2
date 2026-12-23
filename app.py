@@ -60,11 +60,7 @@ def register():
             return "Username taken, <a href='/login'>Go to Login</a>"
         conn.close()
         return redirect('/login')
-    return '''<h2>Register</h2><form method="POST">
-    Username: <input name="username"><br><br>
-    Password: <input type="password" name="password"><br><br>
-    <button>Register</button></form>
-    <p>Have account? <a href="/login">Login</a></p>'''
+    return render_template('register.html')
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -78,12 +74,7 @@ def login():
             session['user'] = u
             return redirect('/generator')
         return "Wrong username or password, <a href='/login'>Try again</a>"
-    return '''<h2>Login</h2><form method="POST">
-    Username: <input name="username"><br><br>
-    Password: <input type="password" name="password"><br><br>
-    <button>Login</button></form>
-    <p>No account? <a href="/register">Register</a></p>
-    <p>Demo: demo / demo123</p>'''
+    return render_template('login.html')
 
 @app.route('/logout')
 def logout():
