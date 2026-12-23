@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, jsonify, redirect, session
-import os, sqlite3
+import os, json, urllib.request, sqlite3
 from werkzeug.security import generate_password_hash as _gph, check_password_hash
 
 def generate_password_hash(password):
@@ -25,7 +25,31 @@ def init_db():
 
 init_db()
 
+
+def ai_generate(topic, platform, tone):
+    key = os.environ.get('GROQ_API_KEY')
+    if not key:
+        return None
+    prompt = "Create social media content. Topic: "+topic+". Platform: "+platform+". Tone: "+tone+". Reply with ONLY valid JSON, no markdown, with keys caption, hashtags, and ideas where ideas is a list of 3 strings."
+    body = json.dumps({"model":"llama-3.1-8b-instant","messages":[{"role":"user","content":prompt}],"temperature":0.9}).encode()
+    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body, headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.loads(r.read())
+        text = data["choices"][0]["message"]["content"].strip().strip('`')
+        if text.startswith('json'):
+            text = text[4:].strip()
+        result = json.loads(text)
+        result["platform"] = platform
+        return result
+    except Exception as e:
+        print("Groq error:", e)
+        return None
+
 def generate_content(topic, platform="Instagram", tone="Motivational"):
+    ai = ai_generate(topic, platform, tone)
+    if ai:
+        return ai
     t = topic.lower()
     if "fitness" in t or "gym" in t or "workout" in t:
         base = "Your fitness journey starts with ONE step! 💪"
