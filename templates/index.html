@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI Content Generator</title></head>
+<body>
+<h1>AI Content Generator</h1>
+<p>Welcome! <a href="/logout">Logout</a></p>
+<input id="topic" placeholder="Enter topic e.g. fitness" style="width:300px;padding:10px">
+<button onclick="gen()" style="padding:10px">Generate</button>
+<div id="result" style="margin-top:20px"></div>
+<script>
+async function gen() {
+  const topic = document.getElementById('topic').value || 'Fitness';
+  const res = await fetch('/generate', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({topic})
+  });
+  const data = await res.json();
+  document.getElementById('result').innerHTML =
+    `<h3>Caption</h3><p>${data.caption}</p>
+     <h3>Hashtags</h3><p>${data.hashtags}</p>
+     <h3>Ideas</h3><p>${data.ideas.join('<br>')}</p>`;
+}
+</script>
+</body>
+</html>
