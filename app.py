@@ -25,19 +25,37 @@ def init_db():
 
 init_db()
 
-def generate_content(topic):
+def generate_content(topic, platform="Instagram"):
     t = topic.lower()
-    if "fitness" in t:
-        caption = "🔥 No excuses! Your fitness journey starts TODAY! 💪"
-    elif "food" in t:
-        caption = "🍕 Craving food? You deserve the best! 😋"
-    elif "business" in t:
-        caption = "💼 Your business empire starts with ONE step! 🚀"
+    if "fitness" in t or "gym" in t or "workout" in t:
+        base = "Your fitness journey starts with ONE step! 💪"
+        tags = "#fitness #gym #workout #health #motivation"
+    elif "business" in t or "money" in t:
+        base = "Your business empire starts with ONE step! 🚀"
+        tags = "#business #entrepreneur #money #success #hustle"
+    elif "food" in t or "cooking" in t:
+        base = f"This {topic} will make you hungry! 🍽️"
+        tags = "#foodie #food #cooking #recipe #yummy"
     else:
-        caption = f"✨ {topic} is trending! This is your moment! 🔥"
-    return {"caption": caption,
-            "hashtags": "#viral #trending #fyp #explore #motivation #success",
-            "ideas": [f"Top 5 {topic} mistakes", f"How I started {topic}", f"3 {topic} secrets"]}
+        base = f"✨ {topic} is trending! This is your moment! 🔥"
+        tags = f"#{topic.replace(' ','')} #viral #trending #explore #motivation"
+    if platform == "TikTok":
+        caption = f"POV: You finally start {topic} 😳🔥 " + base + " Watch till the end! 👀"
+        hashtags = tags + " #fyp #foryou #tiktokmademebuyit"
+        ideas = [f"3 {topic} mistakes in 30 seconds", f"Day 1 of {topic} challenge", f"Things nobody tells you about {topic}"]
+    elif platform == "X":
+        caption = f"{topic}: start small, stay consistent, win big. 🧵👇"
+        hashtags = " ".join(tags.split()[:3])
+        ideas = [f"A thread: 5 lessons from {topic}", f"Hot take on {topic}", f"Ask your audience about {topic}"]
+    elif platform == "LinkedIn":
+        caption = f"Lessons from {topic} that changed how I work. Consistency beats motivation, every time. What has {topic} taught you?"
+        hashtags = tags + " #leadership #growth #career"
+        ideas = [f"My {topic} journey and key lessons", f"3 professional lessons from {topic}", f"Why {topic} matters in business"]
+    else:
+        caption = base + " Save this post and tag someone who needs it! 📌"
+        hashtags = tags + " #reels #instagood #viralpost"
+        ideas = [f"Top 5 {topic} mistakes", f"How I started {topic}", f"3 {topic} secrets"]
+    return {"caption": caption, "hashtags": hashtags, "ideas": ideas, "platform": platform}
 
 @app.route('/')
 def home():
