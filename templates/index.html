@@ -30,6 +30,7 @@
   <div class="row">
     <input id="topic" placeholder="Enter topic e.g. fitness">
     <select id="platform"><option>Instagram</option><option>TikTok</option><option>X</option><option>LinkedIn</option></select>
+    <select id="tone"><option>Motivational</option><option>Funny</option><option>Professional</option></select>
     <button onclick="gen()">Generate</button>
   </div>
   <div id="result"></div>
@@ -42,7 +43,7 @@ async function gen() {
   const res = await fetch('/generate', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({topic, platform: document.getElementById('platform').value})
+    body: JSON.stringify({topic, platform: document.getElementById('platform').value, tone: document.getElementById('tone').value})
   });
   const data = await res.json();
   result.innerHTML =

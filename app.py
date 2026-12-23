@@ -25,7 +25,7 @@ def init_db():
 
 init_db()
 
-def generate_content(topic, platform="Instagram"):
+def generate_content(topic, platform="Instagram", tone="Motivational"):
     t = topic.lower()
     if "fitness" in t or "gym" in t or "workout" in t:
         base = "Your fitness journey starts with ONE step! 💪"
@@ -55,6 +55,12 @@ def generate_content(topic, platform="Instagram"):
         caption = base + " Save this post and tag someone who needs it! 📌"
         hashtags = tags + " #reels #instagood #viralpost"
         ideas = [f"Top 5 {topic} mistakes", f"How I started {topic}", f"3 {topic} secrets"]
+    if tone == "Funny":
+        caption = "😂 " + caption + " No excuses, even my excuses don tire!"
+    elif tone == "Professional":
+        caption = caption.replace("🔥","").replace("💪","").strip() + " Consistency and strategy deliver results."
+    else:
+        caption = "🔥 " + caption + " You can do this. Start today!"
     return {"caption": caption, "hashtags": hashtags, "ideas": ideas, "platform": platform}
 
 @app.route('/')
@@ -113,7 +119,7 @@ def gen():
     if 'user' not in session:
         return jsonify({"error": "Please login"}), 401
     data = request.get_json(silent=True) or {}
-    return jsonify(generate_content(data.get('topic', 'Fitness'), data.get('platform', 'Instagram')))
+    return jsonify(generate_content(data.get('topic', 'Fitness'), data.get('platform', 'Instagram'), data.get('tone', 'Motivational')))
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
