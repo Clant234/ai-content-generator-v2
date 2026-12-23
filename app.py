@@ -32,7 +32,7 @@ def ai_generate(topic, platform, tone):
         return None
     prompt = "Create social media content. Topic: "+topic+". Platform: "+platform+". Tone: "+tone+". Reply with ONLY valid JSON, no markdown, with keys caption, hashtags, and ideas where ideas is a list of 3 strings."
     body = json.dumps({"model":"llama-3.1-8b-instant","messages":[{"role":"user","content":prompt}],"temperature":0.9}).encode()
-    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body, headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions", data=body, headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","User-Agent":"Mozilla/5.0 ai-content-generator","Accept":"application/json"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.loads(r.read())
@@ -42,6 +42,10 @@ def ai_generate(topic, platform, tone):
         result = json.loads(text)
         result["platform"] = platform
         return result
+    except urllib.error.HTTPError as e:
+        print("Groq error:", e, e.read().decode()[:300])
+    except urllib.error.HTTPError as e:
+        print("Groq error:", e, e.read().decode()[:300])
     except Exception as e:
         print("Groq error:", e)
         return None
