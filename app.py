@@ -113,7 +113,7 @@ def gen():
     if 'user' not in session:
         return jsonify({"error": "Please login"}), 401
     data = request.get_json(silent=True) or {}
-    return jsonify(generate_content(data.get('topic', 'Fitness')))
+    return jsonify(generate_content(data.get('topic', 'Fitness'), data.get('platform', 'Instagram')))
 
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
